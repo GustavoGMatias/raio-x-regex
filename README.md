@@ -103,9 +103,25 @@ O professor exige que o grupo diga se usou LLM e como. Cada pessoa descreve abai
 - Revisou o resultado de cada etapa, rodou o aplicativo e os testes e conferiu o comportamento antes de aprovar.
 - Estudou os conceitos da sua parte (ER → árvore sintática, construção de Thompson, movimentos vazios e execução do AFN) para conseguir explicá-los no vídeo com as próprias palavras.
 
-### Parte 2, Parte 3 e Parte 4
+### Parte 2: Sofia (AFD, minimização, exemplos, tabela, árvore e comparação de linguagens)
 
-### Parte 4: Luciana (scanner, formulário, cartão do Raio-X, contagem e Desafio)
+**Ferramenta:** Claude Code (assistente de IA da Anthropic), usado como agente dentro do repositório.
+
+**O que a IA fez (o código da Parte 2):**
+- `src/dfa.js`: a construção dos subconjuntos (AFN → AFD), a minimização por refinamento de partições (algoritmo de Moore), `executarAFD` com o motivo da rejeição, `grafoAFD` e a conferência de equivalência entre AFN, AFD e mínimo com cadeias aleatórias.
+- `src/exemplos.js`: o gerador de cadeias aceitas (busca em largura, as mais curtas primeiro) e rejeitadas (variações das aceitas).
+- `src/arvore.js`: o desenho 2D da árvore sintática em SVG, com clique e destaque.
+- `src/tabela.js`: a tabela da conversão (AFN → AFD e AFD → mínimo).
+- `src/linguagem.js` (extra): equivalência de duas ERs com a menor cadeia que as diferencia, complemento e autômato produto (interseção, união e diferença).
+- Os testes dessas partes (`tests/dfa.test.js`, `equivalencia.test.js`, `exemplos.test.js`, `arvore.test.js`, `tabela.test.js`, `linguagem.test.js`) e as páginas de teste `demo-arvore.html` e `demo-tabela.html`.
+
+**O que a Sofia fez:**
+- Conduziu o desenvolvimento em camadas (AFD, minimização, exemplos, árvore, tabela e o extra), conferindo cada uma antes de passar para a próxima.
+- Conferiu os resultados com os exemplos prontos do `docs/CONTRATOS.md` (o AFD dos subconjuntos, o AFD mínimo com as classes e os casos de equivalência) e rodou os testes.
+- Revisou e aprovou o pull request de correções que mexia no `dfa.js`.
+- Estudou os conceitos da sua parte (construção dos subconjuntos e a explosão para até 2^n estados, estados equivalentes e minimização, estado morto) para conseguir explicá-los no vídeo com as próprias palavras.
+
+### Parte 3: Luciana (scanner, formulário, cartão do Raio-X, contagem e Desafio)
 
 **Uso de IA:** Apoio pontual para estruturação mecânica de testes unitários repetitivos e formatação de dados textuais estáticos (descrições e contraexemplos das expressões regulares) junto com o design.
 
@@ -114,6 +130,22 @@ O professor exige que o grupo diga se usou LLM e como. Cada pessoa descreve abai
 - **Validação de Formulários em Tempo Real (`src/form.js`):** Modelagem e lógica dos três estados do autômato aplicados à experiência do usuário (`válido`, `incompleto` e `inválido`), gerenciando a transição de estados caractere a caractere enquanto o usuário digita.
 - **Identidade Visual e UI/UX:** Concepção e direção de toda a identidade visual da aplicação, estruturando a paleta de cores temática (tons creme e azul), o design system e a consistência visual entre o laboratório teóricos, os duelos e as abas interativas.
 - **Integração do Chat (`src/chat.js`):** Validação e refinamento do destaque dinâmico de tokens no fluxo de mensagens.
+
+### Parte 4: Pierre (visual 3D, painel sincronizado e página base)
+
+**Ferramenta:** Claude Code (assistente de IA da Anthropic), usado como agente dentro do repositório.
+
+**O que a IA fez:**
+- `src/viz3d.js`: o desenho 3D dos autômatos em `canvas`, com projeção própria, posição automática dos estados, setas curvas, laços, rótulos, giro com o mouse e a animação das bolinhas com o "morreu aqui" e o motivo.
+- `src/painel.js`: as três visões sincronizadas (AFN, AFD e mínimo): clicar num estado acende nas outras visões os estados que ele representa.
+- A página base: `index.html`, `src/app.js` (abas montadas sob demanda) e `src/style.css`.
+- Os testes (`tests/viz3d.test.js`, `tests/painel.test.js`) e as páginas de teste `demo-viz.html` e `demo-painel.html`.
+
+**O que o Pierre fez:**
+- Usou o Claude Code para gerar o código da Parte 4 e conduziu a entrega em duas etapas: primeiro a página base com o visual 3D, depois o painel com as três visões sincronizadas.
+- Conferiu cada etapa nas páginas de teste (`demo-viz.html` com o AFD do contrato e o AFN real, e `demo-painel.html`) e com os testes automatizados.
+- Enquanto o motor das outras partes não estava pronto, usou substitutos provisórios no formato do contrato, para testar o painel sem depender de ninguém.
+- Ficou doente antes da integração; o Laboratório foi terminado pelo Gustavo em cima do que o Pierre já tinha feito (ver a Parte 1).
 
 ## Como rodar
 
